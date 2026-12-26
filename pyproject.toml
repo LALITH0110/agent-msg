@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-msg"
+version = "0.1.0"
+description = "Let Claude Code and Codex sessions on the same Mac message each other"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+keywords = ["claude-code", "codex", "agents", "messaging", "tmux"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development",
+]
+
+[project.scripts]
+agent-msg = "agent_msg.cli:run"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "agent-msg", "README.md", "LICENSE"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

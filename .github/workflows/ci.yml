@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        # Apple's own Python 3.9, and the newest one on the runner
+        python: [/usr/bin/python3, python3]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: brew install tmux
+      - run: ${{ matrix.python }} -m unittest discover -s tests -v
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: pipx run ruff==0.17.8 check .
+      - run: pipx run ruff==0.17.8 format --check .
